@@ -19,6 +19,15 @@ class Order:
 
     def change_status(self, new_status: OrderStatus):
         # Метод изменения статуса заказа #
+        allowed_transitions = {
+            OrderStatus.CREATED: OrderStatus.PREPARING, #Словарь правильной последовательности смены статуса
+            OrderStatus.PREPARING: OrderStatus.READY,
+            OrderStatus.READY: OrderStatus.COMPLETED
+        }
+
+        if allowed_transitions.get(self.status) != new_status:
+            raise ValueError("Недопустимый переход статуса заказа")
+    
         self.status = new_status
 
     def __str__(self):

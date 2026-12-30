@@ -8,7 +8,7 @@ class Notification:
     @staticmethod
     def notify_ready(order: Order):
         # Метод сообщения клиенту #
-        print(f'{order} готов! {order.user}, можете забрать свою пиццу.')
+        print(f'{order} готов! {order.user}, можете забрать свою пиццу.\n')
 
     @staticmethod
     def show_board(orders: list[Order]):
